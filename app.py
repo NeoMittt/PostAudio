@@ -101,8 +101,7 @@ class App:
         self.processbox.bind("<<ComboboxSelected>>",lambda e:self.mode.set("Приложение"))
         self.refresh()
         self.mic=field(a,4,"Микрофон",["Выключен",*self.mics])
-        for mapping,var in ((self.outputs,self.out),(self.mics,self.mic)):
-            if mapping:var.set(next((k for k in mapping if "G435" in k),next(iter(mapping))))
+        if self.mics:self.mic.set(next(iter(self.mics)))
         self.out.set(ALL_AUDIO)
         self.vol=[]
         for row,label in enumerate(("Звук ПК","Голос"),5):
@@ -528,7 +527,7 @@ class App:
         self.root.after(100 if self.root.state()=="normal" else 250,self.tick)
 
 if __name__=="__main__":
-    c.windll.shell32.SetCurrentProcessExplicitAppUserModelID("NeoMit.PostAudio.Replay")
+    c.windll.shell32.SetCurrentProcessExplicitAppUserModelID("PostAudio.Desktop.Replay")
     root=tk.Tk()
     root._postaudio_launcher=True
     app=App(root)
