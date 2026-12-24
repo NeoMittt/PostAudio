@@ -1,0 +1,16 @@
+__pycache__/
+.venv/
+*.wav
+*.flac
+*.mp3
+.env
+*.bin
+ffmpeg.exe
+*.mp4
+*.h264
+
+*.lnk
+*_tmp.py
+ui_test.*
+*.pyc
+settings.json

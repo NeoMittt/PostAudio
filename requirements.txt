@@ -1,0 +1,5 @@
+numpy>=1.26,<3
+psutil>=5.9
+pywin32>=306
+requests>=2.31,<3
+sounddevice>=0.4.6,<1
