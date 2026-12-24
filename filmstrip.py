@@ -21,9 +21,9 @@ class Strip(threading.Thread):
         if self.proc and self.proc.poll() is None:self.proc.kill()
 
     def run(self):
-        # Long clips have a keyframe every half second. Skip other frames.
+        # Decode only keyframes when there are enough for ten thumbnails.
         args=[FF,"-nostdin","-v","error","-threads","2","-framerate",str(self.rate)]
-        if self.duration>12:args+=["-skip_frame","nokey"]
+        if self.duration>=20:args+=["-skip_frame","nokey"]
         interval=10/self.duration
         vf=(f"setpts=PTS+({self.offset})/({self.rate}*TB),"
             f"fps={interval}:start_time=0:round=up,scale=80:46:flags=fast_bilinear,"

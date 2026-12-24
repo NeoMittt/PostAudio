@@ -83,7 +83,7 @@ def render(path,data,preview=None,destination=None):
     else:
         args+=["-c:v","copy","-bsf:v",f"setts=ts=(N+({int(data['offset'])}))*DURATION","-avoid_negative_ts","disabled"]
     args+=[
-           "-c:a","aac","-b:a","192k","-metadata:s:a:0","handler_name=Mix",
+           "-c:a","aac","-b:a","320k","-metadata:s:a:0","handler_name=Mix",
            "-movflags","+faststart",str(partial)]
     try:
         sp.run(args,check=True,stderr=sp.PIPE,creationflags=sp.CREATE_NO_WINDOW)

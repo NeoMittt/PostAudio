@@ -42,7 +42,7 @@ def remix(path,settings,clean,preview=False):
     cmd=[FF,"-nostdin","-v","error","-i",str(path)]
     if preview:cmd+=["-t","12"]
     cmd+=["-filter_complex",graph(streams,clean),"-map","0:v:0","-map","[out]",
-          "-c:v","copy","-c:a","aac","-b:a","192k","-metadata:s:a:0","handler_name=Mix",
+          "-c:v","copy","-c:a","aac","-b:a","320k","-metadata:s:a:0","handler_name=Mix",
           "-movflags","+faststart","-n",str(output)]
     sp.run(cmd,check=True,stderr=sp.PIPE,creationflags=sp.CREATE_NO_WINDOW)
     return output

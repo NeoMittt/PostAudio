@@ -92,6 +92,9 @@ def capture_modes(hwnd,resolution):
     yield "GDI"
 
 PROFILES={"Экономный":(9,26,"p2"),"Высокий":(24,19,"p4"),"Максимальный":(42,16,"p5")}
+CQP = "CQP 19"
+PROFILES[CQP] = (24,19,"p4")
+
 def bitrate_for(resolution,fps,quality):
     base=PROFILES[quality][0]
     return max(2,round(base*(SIZES[resolution][1]/1080)**1.65*(fps/60)**.55))
@@ -103,7 +106,9 @@ def arguments(hwnd,modern,resolution="1080p",fps=60,quality="Высокий"):
     _,cq,preset=PROFILES[quality]
     scaling="fast_bilinear" if quality=="Экономный" else "lanczos"
     control=["-rc","vbr","-cq",str(cq),"-b:v",f"{rate}M","-maxrate",f"{round(rate*1.5)}M","-bufsize",f"{rate}M"]
-    if quality!="Экономный":control+=["-spatial-aq","1","-aq-strength","7"]
+    if quality==CQP:
+        control=["-rc","constqp","-qp",str(cq)]
+    elif quality!="Экономный":control+=["-spatial-aq","1","-aq-strength","7"]
     mode=("WGC" if modern else "GDI") if isinstance(modern,bool) else modern
     if mode=="WGC":
         target=f"hwnd={hwnd}" if hwnd else "monitor_idx=0"
@@ -120,7 +125,7 @@ def arguments(hwnd,modern,resolution="1080p",fps=60,quality="Высокий"):
         if mode!="GDI direct":
             src+=["-vf",f"scale={width}:{height}:flags={scaling}:force_original_aspect_ratio=decrease:force_divisible_by=2,pad={width}:{height}:(ow-iw)/2:(oh-ih)/2,setsar=1,format=nv12"]
     return [FF,"-nostdin","-loglevel","error",*src,"-c:v","h264_nvenc","-preset",preset,
-            "-tune","ll","-bf","0","-g",str(fps//2),"-aud","1","-delay","0","-r",str(fps),
+            "-tune","ll","-bf","0","-g",str(fps*2),"-aud","1","-delay","0","-r",str(fps),
             "-fps_mode","cfr",*control,
             "-flush_packets","1","-f","h264","pipe:1"]
 

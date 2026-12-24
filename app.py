@@ -20,7 +20,7 @@ def get_token():
     try:return win32crypt.CryptUnprotectData(secret.read_bytes(),None,None,None,0)[1].decode()
     except Exception:return os.getenv("TELEGRAM_BOT_TOKEN","")
 
-from video import PROFILES,bitrate_for,SIZES,RATES,open_windows,valid_window
+from video import CQP,PROFILES,bitrate_for,SIZES,RATES,open_windows,valid_window
 import theme as ui
 from theme import theme,Fader,Dashboard,BG,INK
 PICK="Выберите окно"
@@ -228,6 +228,8 @@ class App:
         w,h=self.dimensions()
         sec=[30,60,180,300][self.inputs_duration()]
         text=f"Источник {w} × {h}   •   Цель {rate} Мбит/с   •   около {rate*sec/8:.0f} МБ за {sec} с"
+        if self.quality.get()==CQP:
+            text=f"Источник {w} × {h}   •   CQP 19   •   Размер зависит от движения в кадре. Возможен высокий расход памяти."
         if SIZES[res][0]>w or SIZES[res][1]>h:
             text+="\nРазрешение выше исходного. Увеличение не добавит деталей."
         elif int(self.fps.get())>60:

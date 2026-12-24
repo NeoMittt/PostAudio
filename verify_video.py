@@ -13,7 +13,7 @@ def test_video():
     label=canvas.create_text(240,115,fill="white",font=("Segoe UI",24))
     bar=canvas.create_rectangle(0,220,1,240,fill="#18bf97")
     root.update()
-    cfg=dict(devices=[(os.getpid(),False)],duration=30,labels=["audio","mic"],video=True,rate=48000,kbps=192,telegram=None)
+    cfg=dict(quality=video.CQP,devices=[(os.getpid(),False)],duration=30,labels=["audio","mic"],video=True,rate=48000,kbps=192,telegram=None)
     v=video.Video(cfg,print)
     start=time.perf_counter()
     v.start()

@@ -379,6 +379,17 @@ class Tests(unittest.TestCase):
         self.assertGreater(min(sizes),RATE*.9)
 
 class StreamTests(unittest.TestCase):
+    def test_gpu_profile(self):
+        from video import arguments, CQP
+        for fps in (30,60,120):
+            for backend in ("WGC","DXGI"):
+                args=arguments(None,backend,fps=fps,quality=CQP)
+                for flag,value in [("-g",str(2*fps)),("-rc","constqp"),("-qp","19"),("-c:v","h264_nvenc")]:
+                    self.assertEqual(args[args.index(flag)+1],value)
+                self.assertNotIn("hwdownload"," ".join(args))
+                self.assertNotIn("-maxrate",args)
+        self.assertIn("vbr",arguments(None,"WGC"))
+
     def test_split_frames(self):
         from video import AUD, SPS, AccessUnits
         for step in (1, 4, 5, 17, 4096, 65536):
